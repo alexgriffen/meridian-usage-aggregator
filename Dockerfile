@@ -3,9 +3,8 @@ FROM python:3.12-slim AS base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-      build-essential libpq-dev \
-    && rm -rf /var/lib/apt/lists/*
+# psycopg[binary] ships prebuilt wheels with libpq bundled, and the remaining
+# deps are pure-Python — so no system toolchain / libpq-dev is needed.
 
 COPY services/usage-aggregator/pyproject.toml ./
 COPY services/usage-aggregator/src ./src
